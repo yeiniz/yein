@@ -309,11 +309,19 @@ a{color:#121212}a:hover{color:#3F66B0}
     var dur = go(place(false)) || 0;
     setTimeout(loop, dur * 1000 + 3000 + Math.random() * 2000);
   }
+  function navSpot() {
+    var W = cover.clientWidth, H = cover.clientHeight, w = el.offsetWidth, h = el.offsetHeight;
+    var head = rel('.cover-head'), name = rel('.namebox h1'), arrow = rel('.cover-arrow');
+    var top = head ? head.b : 0, bottom = arrow ? arrow.t : H;
+    if (name && W - name.r > w + 80) return [Math.min(W - w, (name.r + W) / 2 - w / 2 + 48), Math.max(top + 8, (top + bottom) / 2 - h / 2 - 132)];
+    var nt = name ? name.t : bottom;
+    return [Math.min(W - w, W / 2 - w / 2 + 32), Math.max(top + 8, (top + nt) / 2 - h / 2 - 56)];
+  }
   function start() {
-    go(place(true), true);
+    go(reduce ? navSpot() : place(true), true);
     el.addEventListener('pointerenter', function () { paused = true; });
     el.addEventListener('pointerleave', function () { paused = false; });
-    window.addEventListener('resize', function () { if (pos) go(place(false) || pos, true); });
+    window.addEventListener('resize', function () { if (reduce) { go(navSpot(), true); return; } if (pos) go(place(false) || pos, true); });
     setTimeout(loop, 3600);
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else window.addEventListener('load', start);
